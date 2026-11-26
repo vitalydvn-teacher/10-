@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Animation Lab — 11 клас</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #111827, #1e1b4b);
+            color: white;
+        }
+
+        /* =========================
+           ЗАГОЛОВОК
+        ========================= */
+
+        header {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 19px;
+            color: #cbd5e1;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: #7c3aed;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           КОНТЕЙНЕР
+        ========================= */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+
+        /* =========================
+           КАРТКИ
+        ========================= */
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 25px;
+            min-height: 300px;
+
+            backdrop-filter: blur(10px);
+
+            transition: transform 0.3s,
+                        box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .demo {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .code {
+            background: #020617;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            color: #a7f3d0;
+        }
+
+
+        /* =========================
+           1. РУХ
+        ========================= */
+
+        .move-box {
+            width: 55px;
+            height: 55px;
+            background: #38bdf8;
+            border-radius: 12px;
+
+            animation: move 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+
+            from {
+                transform: translateX(-90px);
+            }
+
+            to {
+                transform: translateX(90px);
+            }
+
+        }
+
+
+        /* =========================
+           2. ОБЕРТАННЯ
+        ========================= */
+
+        .rotate-box {
+            width: 65px;
+            height: 65px;
+            background: #a855f7;
+            border-radius: 12px;
+
+            animation: rotate 2s infinite linear;
+        }
+
+        @keyframes rotate {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =========================
+           3. ПУЛЬСАЦІЯ
+        ========================= */
+
+        .pulse {
+            width: 80px;
+            height: 80px;
+            background: #22c55e;
+            border-radius: 50%;
+
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34,197,94,0.7);
+            }
+
+            70% {
+                transform: scale(1.15);
+                box-shadow: 0 0 0 30px rgba(34,197,94,0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34,197,94,0);
+            }
+
+        }
+
+
+        /* =========================
+           4. ЗМІНА КОЛЬОРУ
+        ========================= */
+
+        .color-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+
+            animation: colors 4s infinite;
+        }
+
+        @keyframes colors {
+
+            0% {
+                background: #ef4444;
+            }
+
+            25% {
+                background: #f59e0b;
+            }
+
+            50% {
+                background: #22c55e;
+            }
+
+            75% {
+                background: #3b82f6;
+            }
+
+            100% {
+                background: #a855f7;
+            }
+
+        }
+
+
+        /* =========================
+           5. ПРЫЖОК
+        ========================= */
+
+        .jump {
+            width: 55px;
+            height: 55px;
+            background: #f97316;
+            border-radius: 50%;
+
+            animation: jump 1s infinite ease-in-out;
+        }
+
+        @keyframes jump {
+
+            0%, 100% {
+                transform: translateY(45px);
+            }
+
+            50% {
+                transform: translateY(-45px);
+            }
+
+        }
+
+
+        /* =========================
+           6. LOADING
+        ========================= */
+
+        .loader {
+            width: 70px;
+            height: 70px;
+
+            border: 8px solid rgba(255,255,255,0.2);
+            border-top: 8px solid #38bdf8;
+
+            border-radius: 50%;
+
+            animation: loading 1s infinite linear;
+        }
+
+        @keyframes loading {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =========================
+           7. ХИТАННЯ
+        ========================= */
+
+        .shake {
+            width: 100px;
+            height: 60px;
+            background: #e11d48;
+            border-radius: 12px;
+
+            animation: shake 0.6s infinite;
+        }
+
+        @keyframes shake {
+
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-12px);
+            }
+
+            75% {
+                transform: translateX(12px);
+            }
+
+        }
+
+
+        /* =========================
+           8. 3D ОБЕРТАННЯ
+        ========================= */
+
+        .cube {
+            width: 65px;
+            height: 65px;
+            background: #06b6d4;
+            border-radius: 10px;
+
+            animation: cube 3s infinite linear;
+        }
+
+        @keyframes cube {
+
+            0% {
+                transform:
+                    perspective(400px)
+                    rotateX(0deg)
+                    rotateY(0deg);
+            }
+
+            100% {
+                transform:
+                    perspective(400px)
+                    rotateX(360deg)
+                    rotateY(360deg);
+            }
+
+        }
+
+
+        /* =========================
+           ФІНАЛЬНИЙ БЛОК
+        ========================= */
+
+        .challenge {
+            margin: 40px 0;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #2563eb
+            );
+
+            text-align: center;
+        }
+
+        .challenge h2 {
+            font-size: 30px;
+        }
+
+        .challenge li {
+            text-align: left;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    
+
+    <h1>
+        Інтерактивна лабораторія анімацій для учнів 11 класу
+    </h1>
+
+    <div class="badge">
+        @keyframes + animation + transform
+    </div>
+
+</header>
+
+
+
+<div class="container">
+
+    <div class="grid">
+
+
+        <!-- 1 -->
+
+        <div class="card">
+
+            <h2>➡️ Рух</h2>
+
+            <div class="demo">
+
+                <div class="move-box"></div>
+
+            </div>
+
+            <div class="code">
+                @keyframes move {<br>
+                &nbsp;&nbsp;from { transform: translateX(-90px); }<br>
+                &nbsp;&nbsp;to { transform: translateX(90px); }<br>
+                }
+            </div>
+
+        </div>
+
+
+
+        <!-- 2 -->
+
+        <div class="card">
+
+            <h2>🔄 Обертання</h2>
+
+            <div class="demo">
+
+                <div class="rotate-box"></div>
+
+            </div>
+
+            <div class="code">
+                animation: rotate 2s infinite linear;
+            </div>
+
+        </div>
+
+
+
+        <!-- 3 -->
+
+        <div class="card">
+
+            <h2>💚 Пульсація</h2>
+
+            <div class="demo">
+
+                <div class="pulse"></div>
+
+            </div>
+
+            <div class="code">
+                transform: scale(1.15);<br>
+                box-shadow: 0 0 30px;
+            </div>
+
+        </div>
+
+
+
+        <!-- 4 -->
+
+        <div class="card">
+
+            <h2>🌈 Зміна кольору</h2>
+
+            <div class="demo">
+
+                <div class="color-box"></div>
+
+            </div>
+
+            <div class="code">
+                @keyframes colors {<br>
+                &nbsp;&nbsp;0% { background: red; }<br>
+                &nbsp;&nbsp;50% { background: green; }<br>
+                &nbsp;&nbsp;100% { background: purple; }<br>
+                }
+            </div>
+
+        </div>
+
+
+
+        <!-- 5 -->
+
+        <div class="card">
+
+            <h2>🏀 Стрибок</h2>
+
+            <div class="demo">
+
+                <div class="jump"></div>
+
+            </div>
+
+            <div class="code">
+                0% { transform: translateY(45px); }<br>
+                50% { transform: translateY(-45px); }
+            </div>
+
+        </div>
+
+
+
+        <!-- 6 -->
+
+        <div class="card">
+
+            <h2>⏳ Завантаження</h2>
+
+            <div class="demo">
+
+                <div class="loader"></div>
+
+            </div>
+
+            <div class="code">
+                border-top: 8px solid #38bdf8;<br>
+                animation: loading 1s infinite;
+            </div>
+
+        </div>
+
+
+
+        <!-- 7 -->
+
+        <div class="card">
+
+            <h2>📳 Хитання</h2>
+
+            <div class="demo">
+
+                <div class="shake"></div>
+
+            </div>
+
+            <div class="code">
+                25% { transform: translateX(-12px); }<br>
+                75% { transform: translateX(12px); }
+            </div>
+
+        </div>
+
+
+
+        <!-- 8 -->
+
+        <div class="card">
+
+            <h2>🧊 3D-анімація</h2>
+
+            <div class="demo">
+
+                <div class="cube"></div>
+
+            </div>
+
+            <div class="code">
+                rotateX(360deg);<br>
+                rotateY(360deg);<br>
+                perspective(400px);
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- Завдання -->
+
+    <div class="challenge">
+
+        <h2>🎯 Завдання для учня</h2>
+
+        <p>
+            Створи власну анімацію, використовуючи
+            <strong>@keyframes</strong>.
+        </p>
+
+        <ol>
+
+            <li>
+                Зміни колір об'єкта.
+            </li>
+
+            <li>
+                Додай рух по горизонталі.
+            </li>
+
+            <li>
+                Додай обертання за допомогою
+                <strong>transform: rotate()</strong>.
+            </li>
+
+            <li>
+                Зміни швидкість анімації.
+            </li>
+
+            <li>
+                Зроби анімацію нескінченною.
+            </li>
+
+            <li>
+                Додай <strong>alternate</strong>.
+            </li>
+
+        </ol>
+
+    </div>
+
+</div>
+
+
+
+<footer>
+
+    Інформатика • 11 клас • CSS Animation
+
+</footer>
+
+
+</body>
+</html>
